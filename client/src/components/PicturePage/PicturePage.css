@@ -1,0 +1,225 @@
+/* client/src/components/PicturePage/PicturePage.css */
+/* Reproduces the provided mock: two columns, soft cards, serif title, gold artist, bubbles & input row */
+
+:root {
+  --pp-bg: #faf8f4;
+  --pp-text: #111827;
+  --pp-muted: #6b7280;
+  --pp-indigo: #2d2155;    /* headings */
+  --pp-gold: #eab308;      /* artist accent */
+  --pp-card: #ffffff;
+  --pp-border: #e5e7eb;
+  --pp-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  --pp-bubble: #f3f4f6;
+  --pp-accent: #7c3aed;    /* send button */
+}
+
+/* Page container */
+.pp-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+  color: var(--pp-text);
+  background: var(--pp-bg);
+  min-height: 100vh;
+}
+
+/* Back link */
+.pp-backlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pp-muted);
+  text-decoration: none;
+  padding: 6px 0;
+}
+
+.pp-backicon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.pp-top-sep {
+  border: 0;
+  border-top: 1px solid var(--pp-border);
+  margin: 14px 0 18px;
+}
+
+/* Grid layout */
+.pp-grid {
+  display: grid;
+  gap: 24px;
+}
+
+/* ≥ 1024px -> two columns */
+@media (min-width: 1024px) {
+  .pp-grid {
+    grid-template-columns: 1fr 380px;
+  }
+}
+
+/* Artwork card */
+.pp-artcard {
+  background: var(--pp-card);
+  border: 1px solid var(--pp-border);
+  border-radius: 16px;
+  box-shadow: var(--pp-shadow);
+  overflow: hidden;
+}
+
+.pp-artimg {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.pp-artbody {
+  padding: 18px 20px 22px;
+}
+
+/* Title row */
+.pp-title-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.pp-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 5vw, 40px);
+  color: var(--pp-indigo);
+  line-height: 1.15;
+}
+
+.pp-year {
+  color: var(--pp-muted);
+}
+
+/* Meta line */
+.pp-meta {
+  margin-top: 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--pp-muted);
+}
+
+.pp-artist {
+  color: var(--pp-gold);
+  font-weight: 700;
+}
+
+.pp-spacer {
+  flex: 1;
+}
+
+.pp-medium {
+  font-style: italic;
+}
+
+/* Section */
+.pp-divider {
+  border-top: 1px solid var(--pp-border);
+  margin: 16px 0 12px;
+}
+
+.pp-section-title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: var(--pp-indigo);
+}
+
+.pp-desc {
+  margin: 0;
+  line-height: 1.6;
+  color: #374151;
+}
+
+/* Discussion card */
+.pp-chatcard {
+  background: var(--pp-card);
+  border: 1px solid var(--pp-border);
+  border-radius: 16px;
+  box-shadow: var(--pp-shadow);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+}
+
+.pp-chat-heading {
+  margin: 4px 6px 10px;
+  color: var(--pp-indigo);
+  font-size: 1.15rem;
+}
+
+/* Messages */
+.pp-msglist {
+  list-style: none;
+  padding: 0;
+  margin: 0 2px 12px;
+  overflow: auto;
+  max-height: 50vh;
+}
+
+.pp-msg + .pp-msg {
+  margin-top: 10px;
+}
+
+.pp-msg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .92rem;
+  margin: 0 2px 6px;
+  color: var(--pp-indigo);
+}
+
+.pp-time {
+  color: var(--pp-muted);
+  font-size: .85rem;
+}
+
+.pp-bubble {
+  background: var(--pp-bubble);
+  border: 1px solid var(--pp-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--pp-text);
+}
+
+/* Input row */
+.pp-inputrow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.pp-input {
+  padding: 12px 14px;
+  border: 1px solid var(--pp-border);
+  border-radius: 12px;
+  outline: none;
+  background: #fff;
+}
+
+.pp-send {
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--pp-accent);
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* States */
+.pp-error { color: crimson; }
+.pp-loading { color: var(--pp-muted); }

@@ -1,0 +1,99 @@
+/* client/src/components/GalleryPage/GalleryPage.css */
+
+:root {
+  --gp-bg: #f7f7fb;
+  --gp-text: #111827;
+  --gp-muted: #6b7280;
+  --gp-title: #2d2155;
+  --gp-card-bg: #ffffff;
+  --gp-card-border: #e8eaf0;
+  --gp-shadow: 0 16px 40px rgba(0,0,0,.08);
+  --gp-shadow-soft: 0 10px 25px rgba(0,0,0,.06);
+}
+
+.gallery-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  color: var(--gp-text);
+  background: var(--gp-bg);
+  min-height: 100vh;
+}
+
+/* Header */
+.gp-header { text-align: center; }
+.gp-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.1;
+  margin: 0 0 8px;
+  color: var(--gp-title);
+  letter-spacing: .5px;
+}
+.gp-subtitle {
+  margin: 0;
+  color: var(--gp-muted);
+  font-size: 1.05rem;
+}
+
+/* Search */
+.gp-search {
+  position: relative;
+  max-width: 520px;
+  margin: 18px auto 10px;
+}
+.gp-search input {
+  width: 100%;
+  padding: 12px 14px 12px 42px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--gp-shadow-soft);
+  outline: none;
+}
+.gp-search input::placeholder { color: #9ca3af; }
+.gp-search-icon {
+  position: absolute; left: 12px; top: 50%;
+  transform: translateY(-50%); opacity: .5; pointer-events: none;
+}
+
+/* Count */
+.gp-count {
+  text-align: center;
+  color: var(--gp-muted);
+  margin: 18px 0 22px;
+}
+
+/* Grid */
+.gp-grid {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 640px)  { .gp-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 1024px) { .gp-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
+/* Card */
+.gp-card {
+  display: block;
+  background: var(--gp-card-bg);
+  border: 1px solid var(--gp-card-border);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--gp-shadow-soft);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.gp-card:hover { transform: translateY(-4px); box-shadow: var(--gp-shadow); }
+
+.gp-card-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.gp-card-body { padding: 16px 18px; }
+.gp-card-title { margin: 0 0 8px; font-size: 1.2rem; font-weight: 700; color: #1f2937; }
+.gp-card-artist { margin: 0; color: var(--gp-muted); font-size: .95rem; }
+.gp-card-desc { margin: 8px 0 0; color: #4b5563; font-size: .95rem; }
